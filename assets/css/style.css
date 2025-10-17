@@ -1,0 +1,98 @@
+@import url(./reset.css);
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: black;
+}
+
+article {
+  display: grid;
+  gap: 1rem;
+  max-inline-size: 60rem;
+  background-color: #fff;
+}
+
+figure {
+  background-image: url(../images/bg-image.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position-y: -20px;
+  padding-block-start: 3rem;
+}
+
+.avatar {
+  position: relative;
+  bottom: -5rem;
+  margin-inline: auto;
+  inline-size: 10rem;
+  border-radius: 50%;
+  border: 3px solid #fff;
+}
+
+header {
+  margin-block-start: 5rem;
+  text-align: center;
+  padding-inline: 1.3rem;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  padding-block-end: 2rem;
+  padding-inline: 1.3rem;
+}
+
+nav img {
+  inline-size: 2rem;
+  margin-block-start: 2rem;
+}
+
+section {
+  padding-inline: 1.3rem;
+}
+
+p {
+  padding-inline: 1.3rem;
+}
+
+h2 {
+  margin-block: 0.8rem;
+}
+
+@media (min-width: 40em) {
+  article {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    margin: 3rem auto;
+    border-radius: 8px;
+  }
+
+  article > * {
+    grid-column: 2;
+  }
+
+  article > figure {
+    grid-column: 1;
+    grid-row: 1/6;
+  }
+
+  header {
+    margin-block-start: 1rem;
+  }
+
+  figure {
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    background-position: 0%;
+    background-position-x: -10rem;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+  }
+
+  .avatar {
+    bottom: 0;
+    inline-size: 15rem;
+  }
+}

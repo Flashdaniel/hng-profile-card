@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <title>Profile</title>
+  </head>
+  <body>
+    <article class="card" data-testid="test-profile-card">
+      <figure>
+        <img
+          class="avatar"
+          src="./assets/images/Daniel-hng.jpg"
+          alt="Daniel"
+          data-testid="test-user-avatar"
+        />
+      </figure>
+      <header class="card_header">
+        <h1 class="card_name" data-testid="test-user-name">Daniel Nweze</h1>
+        <time class="card_time" datetime="" data-testid="test-user-time"
+          >03:10:20</time
+        >
+      </header>
+      <p data-testid="test-user-bio">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus,
+        architecto voluptatem enim mollitia ipsa corporis autem? Animi
+        distinctio unde doloribus debitis laboriosam assumenda quia aut eaque
+        impedit, earum alias nulla.
+      </p>
+      <section aria-labelledby="hubbies" data-testid="test-user-hobbies">
+        <h2 id="hubbies">Hobbies</h2>
+        <ul>
+          <li>Coding</li>
+          <li>Play Musics</li>
+          <li>Play Football</li>
+          <li>Play PS5</li>
+        </ul>
+      </section>
+      <section aria-labelledby="dislikes" data-testid="test-user-dislikes">
+        <h2 id="dislikes">Dislikes</h2>
+        <ul>
+          <li>Dirtiness</li>
+          <li>Lateness</li>
+          <li>Laziness</li>
+          <li>Eating vegetables</li>
+        </ul>
+      </section>
+      <nav data-testid="test-user-social-links">
+        <a
+          href="https://www.facebook.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="test-user-social-facebook"
+          ><img src="./assets/images/facebook.svg" alt="facebook"
+        /></a>
+        <a
+          href="https://www.instagram.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="test-user-social-instagram"
+          ><img src="./assets/images/instagram.svg" alt="instagram"
+        /></a>
+        <a
+          href="https://www.linkedin.com/in/daniel-nweze-017909214"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="test-user-social-linkedin"
+          ><img src="./assets/images/linkdin.svg" alt="linkedin"
+        /></a>
+        <a
+          href="https://www.x.com/iamflashdaniel"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="test-user-social-twitter"
+          ><img src="./assets/images/twitter.svg" alt="twitter"
+        /></a>
+      </nav>
+    </article>
+    <script type="module" src="./assets/js/index.js"></script>
+  </body>
+</html>
