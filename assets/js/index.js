@@ -1,22 +1,7 @@
-function pad(num, size) {
-  return num.toString().padStart(size);
-}
+import updateTime from "./updateTime.js";
 
-function updateTime() {
-  const now = new Date();
-
-  const hours = pad(now.getHours(), 2);
-  const minutes = pad(now.getMinutes(), 2);
-  const seconds = pad(now.getSeconds(), 2);
-  const milliseconds = pad(now.getMilliseconds(), 3);
-
-  const formatted = `${hours}:${minutes}:${seconds}:${milliseconds}`;
-
-  const timeElement = document.querySelector("time");
-  timeElement.textContent = formatted;
-
-  timeElement.setAttribute("datetime", now.toISOString());
-}
-
+// Update the time every 50 milliseconds
 setInterval(updateTime, 50);
+
+// Initializing time update
 updateTime();

@@ -3,13 +3,14 @@
 body {
   font-family: Arial, Helvetica, sans-serif;
   background-color: black;
+  color: #fff;
+  line-height: 1.5;
 }
 
 article {
   display: grid;
   gap: 1rem;
   max-inline-size: 60rem;
-  background-color: #fff;
 }
 
 figure {
@@ -35,6 +36,11 @@ header {
   padding-inline: 1.3rem;
 }
 
+.main-header {
+  margin: 0;
+  padding: 0;
+}
+
 nav {
   display: flex;
   gap: 1rem;
@@ -52,7 +58,7 @@ section {
   padding-inline: 1.3rem;
 }
 
-p {
+.card_text {
   padding-inline: 1.3rem;
 }
 
@@ -60,12 +66,144 @@ h2 {
   margin-block: 0.8rem;
 }
 
+.main-nav {
+  background-color: #333;
+  padding-block: 0.5rem;
+}
+
+.nav_list {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  list-style: none;
+}
+
+.nav_list a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+  padding: 1rem;
+}
+
+.nav_list a:hover {
+  text-decoration: underline;
+}
+
+main {
+  margin: 3rem auto;
+  max-inline-size: 60rem;
+}
+
+.main-content > * + * {
+  padding-block-start: 1rem;
+  margin-block-start: 1rem;
+}
+
+.about-section_title {
+  margin-block-end: 1rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 2rem;
+  max-inline-size: 33rem;
+  margin: 0 1rem;
+}
+
+.contact-form label {
+  display: block;
+  font-weight: bold;
+  margin-block-end: 0.5rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1.3rem;
+}
+
+.contact-form button {
+  padding: 0.75rem;
+  border: none;
+  border-radius: 4px;
+  background-color: #333;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background-color: #555;
+}
+
+.contact-form textarea {
+  min-block-size: 8rem;
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #333;
+  box-shadow: 0 0 5px rgb(254, 253, 253);
+}
+
+.contact-form button:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgb(254, 253, 253);
+}
+
+.error {
+  color: red;
+  font-size: 0.875rem;
+  margin-block-start: 0.5rem;
+}
+
+.success {
+  background-color: green;
+  font-weight: bolder;
+  padding: 1rem 2rem;
+  display: none;
+}
+
+.success h2,
+.success p {
+  margin: 0;
+}
+
+.success p {
+  font-weight: bold;
+}
+
 @media (min-width: 40em) {
+  .main-content section + * {
+    border-inline-start: 4px solid #333;
+    padding-inline-start: 1rem;
+    margin-inline-start: 1rem;
+    margin-block-start: 1rem;
+  }
+
+  .main-content section:nth-child(3) {
+    margin-block-start: 2rem;
+    border: none;
+    padding: 0;
+  }
+
+  .main-content section:first-of-type {
+    margin-block-end: 2rem;
+  }
+
   article {
     display: grid;
     grid-template-columns: 1fr 2fr;
     margin: 3rem auto;
     border-radius: 8px;
+    background-color: #fff;
+    color: #000;
   }
 
   article > * {
@@ -94,5 +232,9 @@ h2 {
   .avatar {
     bottom: 0;
     inline-size: 15rem;
+  }
+
+  .contact-form {
+    margin: 0 auto;
   }
 }

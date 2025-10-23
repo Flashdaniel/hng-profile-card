@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <header class="main-header">
+      <nav class="main-nav">
+        <ul class="nav_list">
+          <li>
+            <a href="../">Home</a>
+          </li>
+          <li>
+            <a href="../about">About</a>
+          </li>
+          <li>
+            <a href="./">Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="main-content">
+      <form class="contact-form" id="contactForm" novalidate>
+        <h1>Contact</h1>
+
+        <div class="success" data-testid="test-contact-success">
+          <h2>Thanks for reaching out</h2>
+          <p>Let's build the future together.</p>
+        </div>
+
+        <div class="form-controls">
+          <label for="name"
+            >Name:<span class="required" aria-label="required">*</span></label
+          >
+          <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            aria-describedby="name_error"
+            data-testid="test-contact-name"
+          />
+          <p
+            class="error name_error"
+            id="name_error"
+            aria-live="polite"
+            data-testid="test-contact-error-name"
+          ></p>
+        </div>
+        <div class="form-controls">
+          <label for="email"
+            >Email:<span class="required" aria-label="required">*</span></label
+          >
+          <input
+            type="email"
+            id="email"
+            name="email"
+            aria-describedby="email_error"
+            required
+            data-testid="test-contact-email"
+          />
+          <p
+            class="error email_error"
+            id="email_error"
+            aria-live="polite"
+            data-testid="test-contact-error-email"
+          ></p>
+        </div>
+        <div class="form-controls">
+          <label for="subject"
+            >Subject:<span class="required" aria-label="required"
+              >*</span
+            ></label
+          >
+          <input
+            type="text"
+            id="subject"
+            name="subject"
+            required
+            aria-describedby="subject_error"
+            data-testid="test-contact-subject"
+          />
+          <p
+            class="error subject_error"
+            id="subject_error"
+            aria-live="polite"
+            data-testid="test-contact-error-subject"
+          ></p>
+        </div>
+        <div class="form-controls">
+          <label for="message"
+            >Message:<span class="required" aria-label="required"
+              >*</span
+            ></label
+          >
+          <textarea
+            id="message"
+            name="message"
+            minlength="10"
+            required
+            aria-describedby="message_error"
+            data-testid="test-contact-message"
+          ></textarea>
+          <p
+            class="error message_error"
+            id="message_error"
+            aria-live="polite"
+            data-testid="test-contact-error-message"
+          ></p>
+        </div>
+        <div class="form-controls">
+          <button type="submit" data-testid="test-contact-submit">
+            Submit
+          </button>
+        </div>
+      </form>
+    </main>
+    <script type="module" src="../assets/js/contact.js"></script>
+  </body>
+</html>

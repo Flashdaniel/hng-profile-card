@@ -1,90 +1,86 @@
-# Profile Card
+# Daniel Nweze — Multi-page Profile
 
-A minimal, responsive profile card built with plain HTML, CSS and JavaScript. This project demonstrates a clean, accessible component that displays a user avatar, name, live time, short bio, hobbies, dislikes and social links.
-
-## Demo
-
-Open `index.html` in a browser. The page is static and requires no build tools or server.
+A small multi-page static profile site with an accessible contact form and client-side validation. This repository contains a simple portfolio-style homepage, an About page, and a Contact page with JavaScript validation and a success UI.
 
 ## Features
 
-- Responsive layout with a mobile-first design.
-- Accessible semantic HTML (article, header, figure, nav, sections).
-- Live clock that updates the visible time and the `datetime` attribute.
-- Simple, dependency-free implementation (no frameworks).
+- Multi-page static site (Home, About, Contact)
+- Responsive CSS (mobile-first) in `assets/css/style.css`
+- Client-side form validation for the contact form in `assets/js/contact.js`
+  - Required-field checks for Name, Email, Subject, Message
+  - Simple email format check (contains `@`) and minimum message length (10 chars)
+  - Inline error messages using ARIA-friendly elements
+  - Success panel shown when validation passes
+- Small time updater script used on the homepage: `assets/js/updateTime.js`
 
-## Tech stack
-
-- HTML5
-- CSS3 (responsive media queries)
-- JavaScript (ES6)
-
-## Getting started
-
-### Prerequisites
-
-Any modern web browser (Chrome, Firefox, Edge, Safari).
-
-### Running locally
-
-1. Clone or download the repository.
-2. Open `index.html` in your browser (double-click or right-click -> Open with).
-
-There is no server or build step required.
-
-## Project structure
+## File structure (important files)
 
 ```
 index.html
-README.MD
+about/index.html
+contact/index.html
 assets/
 	css/
-		reset.css        # CSS reset
-		style.css        # Project styles
-	images/            # Avatar, background and social icons
+		reset.css
+		style.css
 	js/
-		index.js         # Live time updater
+		index.js
+		updateTime.js
+		contact.js
+	images/
+		(icons and profile images)
+README.MD
 ```
 
-## Important files
+## How to run
 
-- `index.html` — Main markup for the profile card.
-- `assets/css/style.css` — Styling and responsive layout.
-- `assets/js/index.js` — Updates the time every 50ms and writes ISO datetime to the `time` element.
+This is a static site — there is no build step required. You can open `index.html` directly in your browser, but for best results (module scripts, consistent behavior, and to avoid CORS issues) serve it from a local static server.
+
+Simple local server (Python):
+
+```powershell
+# from the project root
+python -m http.server 8000
+# then open http://localhost:8000 in your browser
+```
+
+Or simply open `index.html` in your browser by double-clicking it.
+
+## Contact form validation (what it checks)
+
+- Name: required
+- Email: required and must include `@` (simple check)
+- Subject: required
+- Message: required and minimum 10 characters
+
+Validation is implemented in `assets/js/contact.js`. The script uses `setCustomValidity` so the browser's native constraint API can be used together with custom inline error elements with classes `.name_error`, `.email_error`, `.subject_error`, and `.message_error`. The form uses `novalidate` to allow the custom script to manage validations and messages.
+
+When the form validates, the script shows the `.success` element inside the contact form. The script prevents the default submit behavior (this project does not send messages to a backend).
 
 ## Accessibility notes
 
-- Semantic elements (article, header, figure, nav, sections) help screen readers.
-- Social links include `target="_blank"` with `rel="noopener noreferrer"` for security.
-- The `time` element uses `datetime` for machine-readable timestamps.
+- Each input has `aria-describedby` pointing to a polite `aria-live` error paragraph so screen readers announce validation messages.
+- Required fields show an accessible `*` marker and use semantic input types when applicable (e.g., `type="email"`).
 
-## Customization
+## Testing / Manual checklist
 
-- Replace `assets/images/Daniel-hng.jpg` with your avatar and update the `alt` text in `index.html`.
-- Update the name, bio, hobbies, dislikes and social links in `index.html` to reflect your profile.
-- Tweak colors and spacing in `assets/css/style.css`.
+1. Open the contact page: `contact/index.html` (or serve locally and open `http://localhost:8000/contact/`).
+2. Submit with empty fields — each required field should show an inline error and the form must not submit.
+3. Enter invalid email (without `@`) — you should see the email-specific error.
+4. Enter a very short message (< 10 chars) — you should see a length error.
+5. Fill all fields correctly and submit — `.success` element should become visible.
 
-## Testing
+## Development notes / next steps
 
-This is a simple static project. Manual testing steps:
+- Replace the simple email check with a stricter regex if you need stronger validation.
+- Add real-time validation (validate on `input` / `blur`) to improve UX.
+- Hook the form up to a backend or a serverless function to actually send messages.
+- Add automated tests (Jest + jsdom or Cypress) if you want to regression-test validation behavior.
 
-1. Open `index.html` in a browser and verify layout at different widths.
-2. Confirm the clock updates and the `datetime` attribute changes.
-3. Click social icons to verify links open in a new tab.
+## Contributing
 
-## Contribution
-
-Contributions are welcome. Suggested workflow:
-
-1. Fork the repo.
-2. Create a branch: `feature/my-change`.
-3. Make changes, commit and push.
-4. Open a pull request with a clear description of your changes.
+Feel free to open a PR with improvements. Keep commits small and focused and follow the existing project structure.
 
 ## License
 
-This project is provided under the MIT License.
-
-## Author
-
-Profile content in this repo belongs to the original author
+This repo has no license file. If you want to publish it, add a LICENSE (for example, MIT) and a short note here.
